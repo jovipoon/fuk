@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>福岡 × 熊本 × 鹿兒島 旅遊手冊</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap');
+:root{
+  --fuk:#1a3a5c;--fuk-l:#e8f2fb;--fuk-m:#378ADD;
+  --kum:#1a3a1a;--kum-l:#e8f5e8;--kum-m:#2E7D32;
+  --kag:#5c1a1a;--kag-l:#fbeaea;--kag-m:#C62828;
+  --ib:#2d1a5c;--ib-l:#eeebfb;--ib-m:#5B3A8B;
+  --gold:#b8963e;--gold-l:#fdf6e3;
+  --bg:#f7f5f0;--card:#ffffff;--border:#e8e4dc;
+  --text:#1a1814;--text2:#6b6459;--text3:#9e968c;
+  --r:12px;--rs:8px;
+  --sh:0 2px 12px rgba(0,0,0,.08);
+  --shl:0 8px 32px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6}
+.app-header{background:var(--fuk);color:white;position:sticky;top:0;z-index:100;box-shadow:var(--shl)}
+.header-inner{max-width:700px;margin:0 auto;padding:12px 16px 0}
+.header-title{font-family:'DM Serif Display',serif;font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.header-title span{font-size:12px;opacity:.55;font-family:'Space Mono',monospace}
+.nav-tabs{display:flex;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:8px 13px;font-size:12px;font-weight:500;color:rgba(255,255,255,.55);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none;font-family:'Noto Sans TC',sans-serif;transition:all .15s;flex-shrink:0}
+.nav-tab:hover{color:rgba(255,255,255,.85)}
+.nav-tab.active{color:white;border-bottom-color:#7eb8f7}
+.main{max-width:700px;margin:0 auto;padding:16px}
+.page{display:none}
+.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;box-shadow:var(--sh)}
+.card-sm{padding:10px 12px}
+.hero-banner{background:var(--fuk);color:white;border-radius:var(--r);padding:20px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero-banner::before{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:4px}
+.hero-sub{font-size:11px;opacity:.55;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.fchip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:4px 10px;font-size:11px;font-family:'Space Mono',monospace;display:inline-flex;align-items:center;gap:5px;margin:2px}
+.fchip b{font-size:12px}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:3px 9px;font-size:10.5px;display:inline-block;margin:2px}
+.ov-row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--rs);margin-bottom:5px;cursor:pointer;transition:background .12s}
+.ov-row:hover{background:#f0ede6}
+.ov-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white;flex-shrink:0}
+.ov-label{font-size:11px;color:var(--text3);font-family:'Space Mono',monospace}
+.ov-main{font-size:13px;font-weight:500}
+.ov-sub{font-size:11px;color:var(--text2)}
+.rpill{font-size:10px;padding:2px 8px;border-radius:100px;font-weight:500;flex-shrink:0;margin-left:auto}
+.rp-f{background:var(--fuk-l);color:var(--fuk)}
+.rp-k{background:var(--kum-l);color:var(--kum)}
+.rp-s{background:var(--kag-l);color:var(--kag)}
+.rp-i{background:var(--ib-l);color:var(--ib)}
+.day-switcher{display:flex;gap:5px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.day-switcher::-webkit-scrollbar{display:none}
+.day-btn{padding:6px 12px;border:1px solid var(--border);border-radius:100px;font-size:11.5px;cursor:pointer;background:var(--card);color:var(--text2);transition:all .12s;white-space:nowrap;flex-shrink:0}
+.day-btn.active{background:var(--fuk);color:white;border-color:var(--fuk)}
+.day-btn.kag.active{background:var(--kag);border-color:var(--kag)}
+.day-content{display:none}
+.day-content.active{display:block}
+.day-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.day-dot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;flex-shrink:0}
+.day-title{font-size:15px;font-weight:700}
+.day-sub{font-size:11px;color:var(--text2)}
+.info-pill{display:flex;align-items:center;gap:7px;background:#f0ede6;border-radius:var(--rs);padding:7px 10px;margin-bottom:10px;font-size:11.5px;color:var(--text2)}
+.companion-pill{display:flex;align-items:center;gap:7px;background:var(--fuk-l);border-radius:var(--rs);padding:7px 10px;margin-bottom:10px;font-size:11.5px;color:var(--fuk);border:1px solid #c5daf5}
+.map-frame{width:100%;height:220px;border-radius:var(--rs);border:1px solid var(--border);overflow:hidden;margin-bottom:12px}
+.map-frame iframe{width:100%;height:100%;border:none}
+
+/* ── SPOTS MAP ── */
+.spots-map-wrap{margin-bottom:12px}
+.spots-map-frame{width:100%;height:260px;border-radius:var(--rs);border:1px solid var(--border);overflow:hidden;margin-bottom:8px}
+.spots-map-frame iframe{width:100%;height:100%;border:none}
+.spot-chips{display:flex;gap:5px;flex-wrap:wrap;padding:4px 0}
+.spot-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font-size:11px;border:1px solid;cursor:pointer;transition:all .12s;white-space:nowrap}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-left:22px}
+.timeline::before{content:'';position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:var(--border)}
+.t-stop{position:relative;margin-bottom:9px}
+.t-stop::before{content:'';position:absolute;left:-15px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--fuk-m);border:2px solid var(--bg)}
+.t-stop.kag::before{background:var(--kag-m)}
+.t-stop.kum::before{background:var(--kum-m)}
+.t-stop.ib::before{background:var(--ib-m)}
+.t-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px}
+.t-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:2px}
+.t-name{font-size:12.5px;font-weight:500}
+.t-time{font-size:11px;color:var(--text3);white-space:nowrap;font-family:'Space Mono',monospace;flex-shrink:0}
+.t-desc{font-size:11.5px;color:var(--text2);line-height:1.5}
+.t-tip{font-size:11px;color:#8B5E00;background:var(--gold-l);border-radius:4px;padding:3px 7px;margin-top:5px;display:inline-block}
+.t-tags{display:flex;gap:3px;flex-wrap:wrap;margin-top:5px}
+.ttag{font-size:10px;padding:2px 7px;border-radius:100px}
+.tt-s{background:var(--fuk-l);color:var(--fuk)}
+.tt-f{background:#fef3e2;color:#7a4400}
+.tt-sh{background:var(--kum-l);color:var(--kum)}
+.tt-n{background:var(--ib-l);color:var(--ib)}
+.tt-tr{background:#f1ede5;color:#5a5046}
+.tt-h{background:var(--kag-l);color:var(--kag)}
+.tt-w{background:#e4f4ec;color:#1a5c35}
+
+/* ── TRANSPORT CONNECTOR ── */
+.transport-connector{display:flex;align-items:center;gap:8px;padding:6px 10px;margin:4px 0 4px 0;font-size:11.5px;color:var(--text2)}
+.tc-line{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--border) 0,var(--border) 5px,transparent 5px,transparent 9px)}
+.tc-icon{font-size:14px;flex-shrink:0}
+.tc-text{font-size:11px;color:var(--text3);white-space:nowrap;flex-shrink:0}
+
+.shink-bar{border-radius:var(--rs);padding:10px 12px;margin:8px 0;display:flex;align-items:center;gap:10px;color:white}
+.shink-bar .si-t{font-size:12px;font-weight:500}
+.shink-bar .si-s{font-size:10.5px;opacity:.65;margin-top:2px}
+.tip-box{border-radius:0 var(--rs) var(--rs) 0;padding:9px 12px;margin-top:10px;border-left:3px solid var(--fuk-m);background:var(--fuk-l)}
+.tip-box p{font-size:11.5px;color:var(--fuk);line-height:1.6}
+.tip-box.kag{border-left-color:var(--kag-m);background:var(--kag-l)}
+.tip-box.kag p{color:var(--kag)}
+.tip-box.kum{border-left-color:var(--kum-m);background:var(--kum-l)}
+.tip-box.kum p{color:var(--kum)}
+.hbox{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.hb{background:#f0ede6;border-radius:var(--rs);padding:9px 11px}
+.hb-label{font-size:10px;font-weight:700;margin-bottom:3px;letter-spacing:.3px}
+.hb-name{font-size:12px;font-weight:500}
+.hb-sub{font-size:10.5px;color:var(--text2)}
+.jr-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.jr-hdr{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:10px}
+.jr-badge{border-radius:100px;padding:2px 10px;font-size:11px;color:white}
+.jr-row{display:flex;align-items:flex-start;gap:7px;margin-bottom:6px;font-size:11.5px;color:var(--text2);line-height:1.5}
+.jr-row b{color:var(--text)}
+.jr-dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.hotel-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.hotel-hdr{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.hotel-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.hotel-name{font-size:13px;font-weight:700}
+.hotel-dates{font-size:11px;color:var(--text2);margin-top:1px}
+.hotel-detail{font-size:11.5px;color:var(--text2);line-height:1.7;border-top:1px solid var(--border);padding-top:8px}
+/* BUDGET */
+.budget-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.bsum-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:12px;text-align:center}
+.bsum-num{font-size:20px;font-weight:700;font-family:'Space Mono',monospace}
+.bsum-label{font-size:10px;color:var(--text2);margin-top:2px}
+.budget-input-row{display:grid;grid-template-columns:1fr 90px 85px 36px;gap:6px;align-items:center;margin-bottom:8px}
+.budget-input-row input,.budget-input-row select{padding:8px 10px;border:1px solid var(--border);border-radius:var(--rs);font-size:12px;font-family:'Noto Sans TC',sans-serif;background:var(--card);color:var(--text);width:100%}
+.btn-del{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text3);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .12s;flex-shrink:0}
+.btn-del:hover{background:var(--kag-l);color:var(--kag-m);border-color:var(--kag-m)}
+.btn-add{width:100%;padding:10px;border:1.5px dashed var(--border);border-radius:var(--rs);background:none;color:var(--text2);font-size:12.5px;cursor:pointer;transition:all .12s;font-family:'Noto Sans TC',sans-serif;margin-bottom:12px}
+.btn-add:hover{border-color:var(--fuk-m);color:var(--fuk)}
+.chart-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.chart-label{font-size:11px;width:60px;flex-shrink:0;color:var(--text2)}
+.chart-bar-wrap{flex:1;background:var(--bg);border-radius:100px;height:8px;overflow:hidden}
+.chart-bar{height:100%;border-radius:100px;transition:width .3s}
+.chart-val{font-size:11px;width:55px;text-align:right;font-family:'Space Mono',monospace;color:var(--text2)}
+.ocr-area{border:2px dashed var(--border);border-radius:var(--r);padding:24px;text-align:center;margin-bottom:12px;cursor:pointer;transition:all .15s;position:relative}
+.ocr-area:hover{border-color:var(--fuk-m);background:var(--fuk-l)}
+.ocr-icon{font-size:36px;margin-bottom:8px}
+.ocr-preview{max-width:100%;border-radius:var(--rs);margin-bottom:10px;display:none}
+.ocr-result{background:var(--kum-l);border:1px solid #b5d4a5;border-radius:var(--rs);padding:12px;margin-bottom:10px;display:none}
+.api-key-row{display:flex;gap:8px;margin-bottom:12px;align-items:center}
+.api-key-row input{flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:var(--rs);font-size:12px;font-family:'Space Mono',monospace;background:var(--card);color:var(--text)}
+.btn-primary{padding:9px 16px;background:var(--fuk);color:white;border:none;border-radius:var(--rs);font-size:12.5px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;font-weight:500;transition:all .12s;white-space:nowrap}
+.btn-primary:hover{background:#0f2a4a}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+.loading-spinner{display:none;align-items:center;gap:8px;font-size:12px;color:var(--text2);padding:10px}
+.spinner{width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--fuk-m);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* PACKING */
+.pack-section{margin-bottom:16px}
+.pack-section-title{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+.pack-items{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.pack-item{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--card);border:1px solid var(--border);border-radius:var(--rs);cursor:pointer;transition:all .12s;user-select:none}
+.pack-item:hover{background:#f0ede6}
+.pack-item.checked{background:var(--kum-l);border-color:#b5d4a5;text-decoration:line-through;color:var(--text3)}
+.pack-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--kum)}
+.pack-item.checked .pack-check{background:var(--kum-m);border-color:var(--kum-m);color:white}
+.pack-text{font-size:12px}
+.pack-progress{background:var(--bg);border-radius:100px;height:6px;margin-bottom:12px;overflow:hidden}
+.pack-progress-bar{height:100%;background:var(--kum-m);border-radius:100px;transition:width .3s}
+.pack-add-row{display:flex;gap:8px;margin-top:8px}
+.pack-add-row input{flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:var(--rs);font-size:12.5px;font-family:'Noto Sans TC',sans-serif;background:var(--card)}
+/* WEATHER */
+.weather-hero{border-radius:var(--r);padding:20px;margin-bottom:12px;color:white;position:relative;overflow:hidden}
+.weather-hero.rainy{background:linear-gradient(135deg,#2c4a6e,#4a6e8c)}
+.weather-hero.cloudy{background:linear-gradient(135deg,#4a5568,#718096)}
+.weather-hero.partly{background:linear-gradient(135deg,#2d6a8a,#5ba3c9)}
+.weather-temp{font-size:48px;font-family:'DM Serif Display',serif;line-height:1}
+.weather-desc{font-size:14px;opacity:.8;margin-top:4px}
+.weather-city{font-size:11px;opacity:.55;font-family:'Space Mono',monospace;margin-bottom:8px}
+.weather-details{display:flex;gap:16px;margin-top:12px}
+.wdetail{font-size:11px;opacity:.75}
+.wdetail b{display:block;font-size:14px;opacity:1;font-weight:700}
+.weather-tabs{display:flex;gap:5px;margin-bottom:12px}
+.wtab{padding:6px 14px;border:1px solid var(--border);border-radius:100px;font-size:12px;cursor:pointer;background:var(--card);color:var(--text2);transition:all .12s}
+.wtab.active{background:var(--fuk);color:white;border-color:var(--fuk)}
+.weather-tips{background:var(--gold-l);border:1px solid #e8d5a0;border-radius:var(--rs);padding:12px;margin-top:10px}
+.weather-tips-title{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.weather-tip-item{font-size:11.5px;color:#5a4800;margin-bottom:3px}
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-title{font-size:15px;font-weight:700}
+.sec-sub{font-size:11px;color:var(--text2);margin-top:1px}
+@media(max-width:480px){.budget-input-row{grid-template-columns:1fr 80px 75px 36px}.pack-items{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app-header">
+  <div class="header-inner">
+    <div class="header-title">✈ 福岡 × 熊本 × 鹿兒島<span>2025.06.12–17</span></div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('overview')">📋 總覽</button>
+      <button class="nav-tab" onclick="showPage('itinerary')">🗺 行程</button>
+      <button class="nav-tab" onclick="showPage('jrpass')">🎫 JR Pass</button>
+      <button class="nav-tab" onclick="showPage('budget')">💴 預算</button>
+      <button class="nav-tab" onclick="showPage('packing')">🧳 打包</button>
+      <button class="nav-tab" onclick="showPage('weather')">🌤 天氣</button>
+      <button class="nav-tab" onclick="showPage('hotels')">🏨 酒店</button>
+    </nav>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══ OVERVIEW ══ -->
+<div id="page-overview" class="page active">
+  <div class="hero-banner">
+    <div class="hero-sub">Travel Journal · 同伴 D1–D3 同行</div>
+    <div class="hero-title">福岡 × 熊本 × 鹿兒島</div>
+    <div style="margin-bottom:8px">
+      <div class="fchip">✈ <b>UO600</b> HKG 07:35 → FUK 12:00 | 你+同伴 6/12</div>
+      <div class="fchip">✈ <b>UO695</b> FUK 20:35 → HKG 23:15 | 同伴 6/14</div>
+      <div class="fchip">✈ <b>UO669</b> FUK 16:15 → HKG 19:00 | 你 6/17</div>
+    </div>
+    <div>
+      <span class="badge">🚄 JR 全九州5日券</span>
+      <span class="badge">👥 同伴 D1–D3</span>
+      <span class="badge">🌋 櫻島火山</span>
+      <span class="badge">🐻 熊本熊</span>
+      <span class="badge">♨️ 指宿砂浴</span>
+    </div>
+  </div>
+  <div class="sec-header"><div><div class="sec-title">每日概覽</div><div class="sec-sub">點擊任何一天前往詳細行程</div></div></div>
+  <div class="ov-row" onclick="gotoDay('d1')"><div class="ov-dot" style="background:var(--fuk)">D1</div><div><div class="ov-label">6月12日（四）UO600</div><div class="ov-main">抵達福岡 — 文青漫遊</div><div class="ov-sub">今泉文青散步 · 長濱屋台</div></div><span class="rpill rp-f">福岡</span></div>
+  <div class="ov-row" onclick="gotoDay('d2')"><div class="ov-dot" style="background:var(--kum)">D2</div><div><div class="ov-label">6月13日（六）</div><div class="ov-main">熊本一日遊</div><div class="ov-sub">熊本城 · 熊本熊部長 · 橙書店</div></div><span class="rpill rp-k">熊本</span></div>
+  <div class="ov-row" onclick="gotoDay('d3')"><div class="ov-dot" style="background:var(--fuk)">D3</div><div><div class="ov-label">6月14日（日）同伴 UO695 20:35離港</div><div class="ov-main">大濠慢活 → 道別 → 獨遊開始</div><div class="ov-sub">大濠公園 · 六本松蔦屋 · 獨自留福岡</div></div><span class="rpill rp-f">福岡</span></div>
+  <div class="ov-row" onclick="gotoDay('d4')"><div class="ov-dot" style="background:var(--kag)">D4</div><div><div class="ov-label">6月15日（日）→ 鹿兒島</div><div class="ov-main">新幹線南下 → 仙巖園 × 櫻島足湯</div><div class="ov-sub">CUTE 券 · 大和魯內 Check-in</div></div><span class="rpill rp-s">鹿兒島</span></div>
+  <div class="ov-row" onclick="gotoDay('d5')"><div class="ov-dot" style="background:var(--ib)">D5</div><div><div class="ov-label">6月16日（一）</div><div class="ov-main">指宿 — 最南端 × 龍宮 × 砂浴</div><div class="ov-sub">西大山駅 · 長崎鼻 · 砂樂會館</div></div><span class="rpill rp-i">指宿</span></div>
+  <div class="ov-row" onclick="gotoDay('d6')"><div class="ov-dot" style="background:var(--kag)">D6</div><div><div class="ov-label">6月17日（二）UO669 16:15回港</div><div class="ov-main">城山晨景 → 新幹線 → 回港</div><div class="ov-sub">FUK 16:15 → HKG 19:00</div></div><span class="rpill rp-f">回港</span></div>
+</div>
+
+<!-- ══ ITINERARY ══ -->
+<div id="page-itinerary" class="page">
+  <div class="day-switcher">
+    <button class="day-btn active" onclick="switchDay('d1',this)">D1 抵達</button>
+    <button class="day-btn" onclick="switchDay('d2',this)">D2 熊本</button>
+    <button class="day-btn" onclick="switchDay('d3',this)">D3 道別</button>
+    <button class="day-btn kag" onclick="switchDay('d4',this)">D4 →鹿兒島</button>
+    <button class="day-btn kag" onclick="switchDay('d5',this)">D5 指宿</button>
+    <button class="day-btn kag" onclick="switchDay('d6',this)">D6 回港</button>
+  </div>
+
+  <!-- D1 -->
+  <div id="day-d1" class="day-content active">
+    <span class="rpill rp-f" style="display:inline-block;margin-bottom:8px">📍 福岡</span>
+    <div class="companion-pill">👥 同伴同行 · 今日全用 IC卡，JR Pass 尚未啟用</div>
+    <div class="day-header"><div class="day-dot" style="background:var(--fuk)">D1</div><div><div class="day-title">抵達福岡 — 文青漫遊</div><div class="day-sub">6月12日（四）· UO600 · 住：博多S-PERIA酒店</div></div></div>
+    <div class="info-pill"><div style="width:7px;height:7px;border-radius:50%;background:var(--fuk-m);flex-shrink:0"></div>博多S-PERIA酒店 Check-in · 博多駅步行5分鐘</div>
+
+    <!-- D1 Spots Map -->
+    <div class="spots-map-wrap">
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">📍 今日景點地圖</div>
+      <div class="spots-map-frame"><iframe src="https://www.google.com/maps/embed?pb=!1m40!1m12!1m3!1d13268!2d130.407!3d33.591!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m25!3e2!4m5!1s0x354191ab5b6cf4b7%3A0x3b7ec944e24a45a2!2z56aP5a6J56aP5qKZ6aw977yI56aP5a6J6aeF5q61!3m2!1d33.5897!2d130.4195!4m5!1s0x354191c9b0ef2b89%3A0x2d0d0ea4a8b56a8!2z5LuK5rOJ5Yy65paH5aep!3m2!1d33.5875!2d130.4057!4m5!1s0x354191e0ad52c735%3A0x8fdde26dda8a5ab7!2z6ZW35rOJ5bCP6JGX5bqm!3m2!1d33.5876!2d130.4009!4m3!3m2!1d33.604!2d130.385!5e0!3m2!1szh-TW!2shk!4v1" allowfullscreen loading="lazy"></iframe></div>
+      <div class="spot-chips">
+        <span class="spot-chip" style="background:var(--fuk-l);color:var(--fuk);border-color:var(--fuk-m)">1 福岡機場</span>
+        <span class="spot-chip" style="background:var(--fuk-l);color:var(--fuk);border-color:var(--fuk-m)">2 今泉/警固</span>
+        <span class="spot-chip" style="background:var(--fuk-l);color:var(--fuk);border-color:var(--fuk-m)">3 那珂川河岸</span>
+        <span class="spot-chip" style="background:var(--fuk-l);color:var(--fuk);border-color:var(--fuk-m)">4 長濱屋台</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">✈ 抵達福岡機場</span><span class="t-time">12:00</span></div><div class="t-desc">HKG 07:35出發（UO600），地鐵空港線2站到博多駅，約5分鐘 ¥260。即買 nimoca IC卡。</div><div class="t-tags"><span class="ttag tt-tr">交通</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚇</div><div class="tc-text">地鐵空港線 → 博多駅（5分 ¥260）</div><div class="tc-line"></div></div>
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">🏨 博多S-PERIA Check-in</span><span class="t-time">下午1時</span></div><div class="t-desc">放低行李後輕裝出發。</div><div class="t-tags"><span class="ttag tt-h">酒店</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚇</div><div class="tc-text">地鐵七隈線 → 天神南駅（5分）</div><div class="tc-line"></div></div>
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">🍜 午餐：ShinShin 拉麵（天神本店）</span><span class="t-time">下午1時半</span></div><div class="t-desc">在地人愛去的豚骨拉麵，街區本店比車站排隊少，湯底更有味道。</div><div class="t-tip">⚠️ 避開博多車站店，本店更正宗！</div><div class="t-tags"><span class="ttag tt-f">美食</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚶</div><div class="tc-text">步行（天神周邊，約5分）</div><div class="tc-line"></div></div>
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">☕ 今泉 / 警固 — 文青散步</span><span class="t-time">下午3時</span></div><div class="t-desc">選物店、獨立咖啡館雲集。推薦 COFFEE COUNTY，單品咖啡水準極高。</div><div class="t-tags"><span class="ttag tt-s">景點</span><span class="ttag tt-f">咖啡</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚶</div><div class="tc-text">步行往長濱方向（約15分）</div><div class="tc-line"></div></div>
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">🌅 那珂川河岸夕景散步</span><span class="t-time">下午5時半</span></div><div class="t-desc">黃昏沿河畔漫步往長濱方向，欣賞福岡夕陽。</div><div class="t-tags"><span class="ttag tt-s">景點</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚶</div><div class="tc-text">步行（長濱海岸，約5分）</div><div class="tc-line"></div></div>
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">🏮 晚餐：長濱屋台（かわ乃等）</span><span class="t-time">晚上6時半</span></div><div class="t-desc">長濱屋台係在地人下班聚腳地，比中洲平約30%，串燒、關東煮、啤酒，人情味十足。</div><div class="t-tip">⚠️ 避開中洲屋台！長濱先係真正在地體驗。</div><div class="t-tags"><span class="ttag tt-n">夜生活</span><span class="ttag tt-f">美食</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- D2 -->
+  <div id="day-d2" class="day-content">
+    <span class="rpill rp-k" style="display:inline-block;margin-bottom:8px">📍 熊本（一日遊）</span>
+    <div class="companion-pill">👥 同伴同行 · 今日啟用 <b>JR Pass</b>（你：全九州5日券 / 同伴：北九州3日券）</div>
+    <div class="day-header"><div class="day-dot" style="background:var(--kum)">D2</div><div><div class="day-title">熊本一日遊 — 城下町與部長</div><div class="day-sub">6月13日（六）· 住：博多S-PERIA酒店</div></div></div>
+    <div class="shink-bar" style="background:var(--kum)"><span style="font-size:20px">🚄</span><div><div class="si-t">博多 → 熊本：九州新幹線 みずほ / さくら（約40分）</div><div class="si-s">JR Pass 劃指定席 · 建議09:00前後出發 · 食住早餐落熊本</div></div></div>
+
+    <div class="spots-map-wrap">
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">📍 熊本景點地圖</div>
+      <div class="spots-map-frame"><iframe src="https://www.google.com/maps/embed?pb=!1m40!1m12!1m3!1d26000!2d130.708!3d32.803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m25!3e2!4m5!1s0x3540f400e2e60c03%3A0x2c57b2657c03de8!2z54aK5pys5Z6L!3m2!1d32.8061!2d130.7068!4m5!1s0x3540f40adca97b6f%3A0x9dd696d2f0bc89c9!2z6ba05YeW5LqU6YSK5Yy65YGa6Z2S!3m2!1d32.802!2d130.7031!4m5!1s0x3540f413d00d0e7f%3A0x2341a80dbeeefb21!2z6ba06YSK5a6H5L2T5Ye6MUY!3m2!1d32.799!2d130.7111!4m3!3m2!1d32.804!2d130.718!5e0!3m2!1szh-TW!2shk!4v1" allowfullscreen loading="lazy"></iframe></div>
+      <div class="spot-chips">
+        <span class="spot-chip" style="background:var(--kum-l);color:var(--kum);border-color:var(--kum-m)">1 熊本城</span>
+        <span class="spot-chip" style="background:var(--kum-l);color:var(--kum);border-color:var(--kum-m)">2 勝烈亭</span>
+        <span class="spot-chip" style="background:var(--kum-l);color:var(--kum);border-color:var(--kum-m)">3 熊本熊部長</span>
+        <span class="spot-chip" style="background:var(--kum-l);color:var(--kum);border-color:var(--kum-m)">4 橙書店</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="t-stop kum"><div class="t-card"><div class="t-top"><span class="t-name">🍱 博多駅早餐 + 出發</span><span class="t-time">上午8時</span></div><div class="t-desc">車站買便當或明太子飯糰，食住新幹線落熊本！</div><div class="t-tags"><span class="ttag tt-f">早餐</span><span class="ttag tt-tr">新幹線</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚃</div><div class="tc-text">市電 → 熊本城（¥170）</div><div class="tc-line"></div></div>
+      <div class="t-stop kum"><div class="t-card"><div class="t-top"><span class="t-name">🏯 熊本城 + 城彩苑</span><span class="t-time">上午10時</span></div><div class="t-desc">震後重生的熊本城極為震撼。城彩苑有當地小吃，買市電一日券（¥500）轉乘方便。</div><div class="t-tags"><span class="ttag tt-s">景點</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚃</div><div class="tc-text">市電 → 辛島町（¥170 / 一日券）</div><div class="tc-line"></div></div>
+      <div class="t-stop kum"><div class="t-card"><div class="t-top"><span class="t-name">🥩 午餐：勝烈亭（六白黑豚豬排）</span><span class="t-time">下午12時半</span></div><div class="t-desc">熊本名物黑豬排，鮮甜驚豔！搭市電至辛島町站，中午去避開晚上應酬人潮。</div><div class="t-tags"><span class="ttag tt-f">美食</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚶</div><div class="tc-text">步行至水道町（約10分）</div><div class="tc-line"></div></div>
+      <div class="t-stop kum"><div class="t-card"><div class="t-top"><span class="t-name">🐻 熊本熊部長見面會</span><span class="t-time">14:15排隊 / 15:00表演</span></div><div class="t-desc">鶴屋百貨東館1樓，週末15:00表演，場地有人數限制。看完買限定手信。</div><div class="t-tip">🚨 週末必須提前45分鐘排隊！</div><div class="t-tags"><span class="ttag tt-s">景點</span><span class="ttag tt-sh">手信</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚶</div><div class="tc-text">步行至上通商店街後方（約8分）</div><div class="tc-line"></div></div>
+      <div class="t-stop kum"><div class="t-card"><div class="t-top"><span class="t-name">📚 橙書店（Orange）</span><span class="t-time">下午4時</span></div><div class="t-desc">熊本最代表性獨立書店，點咖啡享受文藝氛圍。上通商店街後方巷弄。</div><div class="t-tags"><span class="ttag tt-s">景點</span><span class="ttag tt-f">咖啡</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚃</div><div class="tc-text">市電 → 熊本駅周邊（¥170 / 一日券）</div><div class="tc-line"></div></div>
+      <div class="t-stop kum"><div class="t-card"><div class="t-top"><span class="t-name">🍜 晚餐：黑亭拉麵（黑蒜油）</span><span class="t-time">晚上6時</span></div><div class="t-desc">熊本名物黑蒜油豚骨拉麵，濃郁蒜香。搭市電往熊本駅周邊。</div><div class="t-tags"><span class="ttag tt-f">美食</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚄</div><div class="tc-text">新幹線 → 博多（40分，JR Pass）</div><div class="tc-line"></div></div>
+      <div class="t-stop kum"><div class="t-card"><div class="t-top"><span class="t-name">🚄 新幹線返回博多</span><span class="t-time">晚上7時半</span></div><div class="t-desc">40分鐘即返博多，晚上8點多到酒店，完全不累！</div><div class="t-tags"><span class="ttag tt-tr">新幹線</span></div></div></div>
+    </div>
+    <div class="tip-box kum"><p><b>熊本貼士：</b>市電一日券 ¥500 好划算。熊本熊週末表演場場爆，15:00場必須14:15前到場排隊！</p></div>
+  </div>
+
+  <!-- D3 -->
+  <div id="day-d3" class="day-content">
+    <div class="day-header"><div class="day-dot" style="background:var(--fuk)">D3</div><div><div class="day-title">大濠慢活 → 同伴道別 → 獨遊</div><div class="day-sub">6月14日（日）· 同伴 UO695 20:35飛 · 你繼續留福岡</div></div></div>
+    <div class="companion-pill">👥 同伴今日 <b>UO695 20:35 從福岡機場離開</b>（抵HKG 23:15）。你繼續住 VIA INN，明早搭新幹線去鹿兒島。</div>
+    <div class="hbox">
+      <div class="hb" style="border-left:3px solid var(--fuk-m)"><div class="hb-label" style="color:var(--fuk)">CHECK-OUT（兩人）</div><div class="hb-name">博多S-PERIA</div><div class="hb-sub">上午退房，行李寄存</div></div>
+      <div class="hb" style="border-left:3px solid #854F0B"><div class="hb-label" style="color:#854F0B">CHECK-IN（你）</div><div class="hb-name">VIA INN 博多口</div><div class="hb-sub">今晚留福岡，明早南下</div></div>
+    </div>
+
+    <div class="spots-map-wrap">
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">📍 今日景點地圖</div>
+      <div class="spots-map-frame"><iframe src="https://www.google.com/maps/embed?pb=!1m40!1m12!1m3!1d13268!2d130.383!3d33.583!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m25!3e2!4m5!1s0x354191efed9e1c2f%3A0x3bce0e0e0a8b5b6!2z5aSn5r6O5YWs5ZyS!3m2!1d33.5867!2d130.3774!4m5!1s0x354191c5f50e0d13%3A0x2b5c8f9f8a8b5b6!2z5YWs5pys5p2x6JGX5bqm5omA5oms!3m2!1d33.5877!2d130.3896!4m5!1s0x354191c6b3f0e88d%3A0x9ab7c7f9a8b5b66!2z5Y2a5pys5Y2X6aeF5q61!3m2!1d33.5897!2d130.4195!4m3!3m2!1d33.591!2d130.421!5e0!3m2!1szh-TW!2shk!4v1" allowfullscreen loading="lazy"></iframe></div>
+      <div class="spot-chips">
+        <span class="spot-chip" style="background:var(--fuk-l);color:var(--fuk);border-color:var(--fuk-m)">1 大濠公園</span>
+        <span class="spot-chip" style="background:var(--fuk-l);color:var(--fuk);border-color:var(--fuk-m)">2 蔦屋書店</span>
+        <span class="spot-chip" style="background:var(--fuk-l);color:var(--fuk);border-color:var(--fuk-m)">3 博多駅</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">🌿 大濠公園 + 福岡市美術館</span><span class="t-time">上午9時半</span></div><div class="t-desc">地鐵至大濠公園站（10分）。沿湖畔散步，美術館有草間彌生大南瓜必打卡。最後慢活時光。</div><div class="t-tags"><span class="ttag tt-s">景點</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚶</div><div class="tc-text">步行至六本松（約15分）</div><div class="tc-line"></div></div>
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">🍳 午餐：六本松 — 明太子蛋包飯</span><span class="t-time">下午12時</span></div><div class="t-desc">五穀蛋包飯，無觀光客，在地感十足。</div><div class="t-tags"><span class="ttag tt-f">美食</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚶</div><div class="tc-text">步行（六本松，約2分）</div><div class="tc-line"></div></div>
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">📚 六本松 蔦屋書店</span><span class="t-time">下午2時</span></div><div class="t-desc">同伴最後共同時光，翻書喝咖啡，文藝道別。</div><div class="t-tags"><span class="ttag tt-s">景點</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚇</div><div class="tc-text">地鐵 → 博多駅（約10分）</div><div class="tc-line"></div></div>
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">🛍 博多駅手信 + 道別</span><span class="t-time">下午4時</span></div><div class="t-desc">買齊明太子、博多通りもん。同伴 <b>17:30出發機場</b>（地鐵5分，UO695 20:35起飛，抵HKG 23:15）。你入住 VIA INN。</div><div class="t-tags"><span class="ttag tt-sh">手信</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚶</div><div class="tc-text">步行（博多口駅前，約5分）</div><div class="tc-line"></div></div>
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">🏨 VIA INN 博多口 Check-in</span><span class="t-time">晚上</span></div><div class="t-desc">JR西日本旗下，博多口駅前步行即到。評價4.3，乾淨整潔。明早搭新幹線去鹿兒島！</div><div class="t-tags"><span class="ttag tt-h">酒店</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- D4 -->
+  <div id="day-d4" class="day-content">
+    <span class="rpill rp-s" style="display:inline-block;margin-bottom:8px">📍 福岡 → 鹿兒島</span>
+    <div class="day-header"><div class="day-dot" style="background:var(--kag)">D4</div><div><div class="day-title">新幹線南下 → 仙巖園 × 櫻島足湯</div><div class="day-sub">6月15日（日）· 換城市日</div></div></div>
+    <div class="hbox">
+      <div class="hb" style="border-left:3px solid #854F0B"><div class="hb-label" style="color:#854F0B">CHECK-OUT</div><div class="hb-name">VIA INN 博多口</div><div class="hb-sub">上午退房，行李帶走</div></div>
+      <div class="hb" style="border-left:3px solid var(--kag)"><div class="hb-label" style="color:var(--kag)">CHECK-IN</div><div class="hb-name">大和魯內天文館PREMIER</div><div class="hb-sub">下午3時後辦入住</div></div>
+    </div>
+    <div class="shink-bar" style="background:var(--kag)"><span style="font-size:20px">🚄</span><div><div class="si-t">博多 → 鹿兒島中央：九州新幹線（約1小時20分）</div><div class="si-s">JR全九州Pass · 建議09:00出發 · 帶齊行李直接南下</div></div></div>
+    <div class="info-pill"><div style="width:7px;height:7px;border-radius:50%;background:var(--kag-m);flex-shrink:0"></div>抵達後買 <b>CUTE 共通一日乘車券（¥1,300）</b>，市電 + City View + 櫻島渡輪全包！</div>
+
+    <div class="spots-map-wrap">
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">📍 鹿兒島景點地圖</div>
+      <div class="spots-map-frame"><iframe src="https://www.google.com/maps/embed?pb=!1m40!1m12!1m3!1d26497!2d130.563!3d31.605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m25!3e2!4m5!1s0x354191a87fffee69%3A0x6b8e8f9a8b9a8b9a!2z5LuK5bKw5Zub77yI56ux5bGx5Zub77yJ!3m2!1d31.617!2d130.577!4m5!1s0x35418f4b1b1b1b1b%3A0x1b1b1b1b1b1b1b1b!2z5qmL5bKw5bm_5riF5YuZ6K2J!3m2!1d31.595!2d130.596!4m5!1s0x35418f4b5b5b5b5b%3A0x5b5b5b5b5b5b5b5b!2z5aSn5a6J6aaZ5YuV5paH5aep5YWs5ZyS!3m2!1d31.588!2d130.555!4m3!3m2!1d31.590!2d130.553!5e0!3m2!1szh-TW!2shk!4v1" allowfullscreen loading="lazy"></iframe></div>
+      <div class="spot-chips">
+        <span class="spot-chip" style="background:var(--kag-l);color:var(--kag);border-color:var(--kag-m)">1 仙巖園</span>
+        <span class="spot-chip" style="background:var(--kag-l);color:var(--kag);border-color:var(--kag-m)">2 渡輪碼頭</span>
+        <span class="spot-chip" style="background:var(--kag-l);color:var(--kag);border-color:var(--kag-m)">3 溶岩足湯</span>
+        <span class="spot-chip" style="background:var(--kag-l);color:var(--kag);border-color:var(--kag-m)">4 天文館</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">🏨 VIA INN 退房 + 出發</span><span class="t-time">上午8時半</span></div><div class="t-desc">退房後帶行李直接去博多駅搭新幹線。行李可寄存鹿兒島中央站置物櫃。</div><div class="t-tags"><span class="ttag tt-h">酒店</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚄</div><div class="tc-text">新幹線 博多→鹿兒島中央（80分，JR Pass）</div><div class="tc-line"></div></div>
+      <div class="t-stop kag"><div class="t-card"><div class="t-top"><span class="t-name">🚉 抵達鹿兒島中央站</span><span class="t-time">上午11時頃</span></div><div class="t-desc">行李放置物櫃，買 CUTE 共通一日乘車券（¥1,300）。</div><div class="t-tags"><span class="ttag tt-tr">交通</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚌</div><div class="tc-text">City View 觀光巴士（CUTE券，約30分）</div><div class="tc-line"></div></div>
+      <div class="t-stop kag"><div class="t-card"><div class="t-top"><span class="t-name">🌿 仙巖園（磯庭園）</span><span class="t-time">上午11時半</span></div><div class="t-desc">借景櫻島的薩摩藩大名庭園（1658年），UNESCO世界遺產。必食名物「兩棒餅」。¥1,500。</div><div class="t-tags"><span class="ttag tt-s">景點</span><span class="ttag tt-f">名物</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚌</div><div class="tc-text">City View 巴士 → 鹿兒島中央（CUTE券）</div><div class="tc-line"></div></div>
+      <div class="t-stop kag"><div class="t-card"><div class="t-top"><span class="t-name">🥩 午餐：黑かつ亭（黑豬排）</span><span class="t-time">下午1時半</span></div><div class="t-desc">鹿兒島黑豬肉炸豬排，鮮甜多汁。鹿兒島中央站周邊。</div><div class="t-tags"><span class="ttag tt-f">美食</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">⛴</div><div class="tc-text">步行至渡輪碼頭 → 渡輪往櫻島（15分，CUTE券）</div><div class="tc-line"></div></div>
+      <div class="t-stop kag"><div class="t-card"><div class="t-top"><span class="t-name">♨️ 櫻島 溶岩長濱公園足湯</span><span class="t-time">下午3時</span></div><div class="t-desc">溶岩長濱公園日本最長天然足湯，邊浸腳邊看活火山，免費！</div><div class="t-tip">💎 免費天然足湯，秘境感覺！</div><div class="t-tags"><span class="ttag tt-s">景點</span><span class="ttag tt-w">免費</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">⛴</div><div class="tc-text">渡輪返回鹿兒島（15分）→ 市電至天文館</div><div class="tc-line"></div></div>
+      <div class="t-stop kag"><div class="t-card"><div class="t-top"><span class="t-name">🏨 大和魯內天文館PREMIER Check-in</span><span class="t-time">下午5時後</span></div><div class="t-desc">頂層展望餐廳可望櫻島，天文館商圈在腳下，住2晚。</div><div class="t-tags"><span class="ttag tt-h">酒店</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚶</div><div class="tc-text">步行（天文館商圈，約3分）</div><div class="tc-line"></div></div>
+      <div class="t-stop kag"><div class="t-card"><div class="t-top"><span class="t-name">🍲 晚餐：黑豬肉涮涮鍋（天文館若菜）</span><span class="t-time">晚上7時</span></div><div class="t-desc">黑豬肉 shabu-shabu 超鮮嫩！步行即達，評分4.1。食完逛天文館商店街。</div><div class="t-tags"><span class="ttag tt-f">美食</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- D5 -->
+  <div id="day-d5" class="day-content">
+    <span class="rpill rp-i" style="display:inline-block;margin-bottom:8px">📍 指宿一日遊</span>
+    <div class="day-header"><div class="day-dot" style="background:var(--ib)">D5</div><div><div class="day-title">最南端 × 龍宮神社 × 砂浴</div><div class="day-sub">6月16日（一）· 住：大和魯內天文館PREMIER</div></div></div>
+    <div style="background:#fef0f0;border:1px solid #f5c4c4;border-radius:var(--rs);padding:9px 11px;margin-bottom:10px;font-size:11.5px;color:#7a1a1a">⚠️ 今日用 <b>JR全九州Pass</b> 搭指宿枕崎線。班次極少，必須嚴格跟時間表！</div>
+
+    <div class="spots-map-wrap">
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">📍 指宿景點地圖</div>
+      <div class="spots-map-frame"><iframe src="https://www.google.com/maps/embed?pb=!1m40!1m12!1m3!1d104000!2d130.63!3d31.25!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m25!3e2!4m5!1s0x353f5c1b1b1b1b1b%3A0x1b1b1b1b1b1b1b1b!2z6KW_5bKw6aeF!3m2!1d31.252!2d130.636!4m5!1s0x353f5c1a1a1a1a1a%3A0x1a1a1a1a1a1a1a1a!2z6KW_5bKw6aeF!3m2!1d31.096!2d130.663!4m5!1s0x353f5c0f0f0f0f0f%3A0x0f0f0f0f0f0f0f0f!2z6ZW36I-D6bKc5qCh!3m2!1d31.068!2d130.687!4m3!3m2!1d31.252!2d130.636!5e0!3m2!1szh-TW!2shk!4v1" allowfullscreen loading="lazy"></iframe></div>
+      <div class="spot-chips">
+        <span class="spot-chip" style="background:var(--ib-l);color:var(--ib);border-color:var(--ib-m)">1 西大山駅</span>
+        <span class="spot-chip" style="background:var(--ib-l);color:var(--ib);border-color:var(--ib-m)">2 龍宮神社</span>
+        <span class="spot-chip" style="background:var(--ib-l);color:var(--ib);border-color:var(--ib-m)">3 砂樂會館</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="t-stop ib"><div class="t-card"><div class="t-top"><span class="t-name">🚂 鹿兒島中央 → 指宿</span><span class="t-time">09:58 出發</span></div><div class="t-desc">JR指宿枕崎線，約75分鐘，JR Pass免費。約11:12抵指宿。</div><div class="t-tags"><span class="ttag tt-tr">JR Pass</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚂</div><div class="tc-text">JR地方線 指宿→西大山駅（20分，JR Pass）</div><div class="tc-line"></div></div>
+      <div class="t-stop ib"><div class="t-card"><div class="t-top"><span class="t-name">🚉 西大山駅 — JR最南端車站</span><span class="t-time">11:45（停35分）</span></div><div class="t-desc">日本JR最南端！與開聞岳合照，在黃色郵筒寄明信片，郵戳係限定紀念！</div><div class="t-tip">🚨 12:21必須離開，否則要等兩個鐘！</div><div class="t-tags"><span class="ttag tt-s">景點</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚂</div><div class="tc-text">JR原車返回指宿（12:21出發，JR Pass）</div><div class="tc-line"></div></div>
+      <div class="t-stop ib"><div class="t-card"><div class="t-top"><span class="t-name">🐟 午餐：青葉 — 指宿鰹魚料理</span><span class="t-time">下午1時</span></div><div class="t-desc">指宿站步行可達，溫泉蛋配鰹魚肉燥飯，地道好食。</div><div class="t-tags"><span class="ttag tt-f">美食</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚌</div><div class="tc-text">巴士 指宿→長崎鼻（約35分）</div><div class="tc-line"></div></div>
+      <div class="t-stop ib"><div class="t-card"><div class="t-top"><span class="t-name">🐉 長崎鼻 + 龍宮神社</span><span class="t-time">下午2時10分</span></div><div class="t-desc">浦島太郎傳說發源地！紅白神社配太平洋海景，極度壯觀。</div><div class="t-tags"><span class="ttag tt-s">景點</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚌</div><div class="tc-text">巴士返回指宿市區（約35分）</div><div class="tc-line"></div></div>
+      <div class="t-stop ib"><div class="t-card"><div class="t-top"><span class="t-name">♨️ 指宿砂浴「砂樂會館」</span><span class="t-time">下午4時</span></div><div class="t-desc">世界唯一海岸天然砂浴！著浴衣俾熱砂活埋，聽住海浪聲排汗。建議提前預約。</div><div class="t-tags"><span class="ttag tt-s">體驗</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚂</div><div class="tc-text">JR特急 指宿→鹿兒島中央（約75分，JR Pass）</div><div class="tc-line"></div></div>
+      <div class="t-stop ib"><div class="t-card"><div class="t-top"><span class="t-name">🍧 白熊刨冰（むじゃき本店）</span><span class="t-time">晚上7時半</span></div><div class="t-desc">鹿兒島最出名巨型刨冰！天文館発源地，完美結束今日最充實旅程。</div><div class="t-tags"><span class="ttag tt-f">美食</span><span class="ttag tt-n">夜晚</span></div></div></div>
+    </div>
+    <div class="tip-box kag"><p><b>指宿時間表：</b>09:58出發 → 11:12指宿 → 11:27轉車 → 11:45西大山駅（停35分）→ 12:21離開 → 12:39返指宿。砂樂會館建議提前電話預約，旺季容易爆滿。</p></div>
+  </div>
+
+  <!-- D6 -->
+  <div id="day-d6" class="day-content">
+    <span class="rpill rp-s" style="display:inline-block;margin-bottom:8px">📍 鹿兒島 → 福岡 → 香港</span>
+    <div class="day-header"><div class="day-dot" style="background:var(--kag)">D6</div><div><div class="day-title">城山晨景 → 新幹線 → 回港</div><div class="day-sub">6月17日（二）· UO669 FUK 16:15 → HKG 19:00</div></div></div>
+
+    <div class="spots-map-wrap">
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">📍 今日景點地圖</div>
+      <div class="spots-map-frame"><iframe src="https://www.google.com/maps/embed?pb=!1m26!1m12!1m3!1d26497!2d130.549!3d31.591!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e2!4m5!1s0x35418f5c5c5c5c5c%3A0x5c5c5c5c5c5c5c5c!2z5Z6L5bGx5bGx5ZWG5Y+j5Y+j!3m2!1d31.597!2d130.55!4m3!3m2!1d31.583!2d130.541!5e0!3m2!1szh-TW!2shk!4v1" allowfullscreen loading="lazy"></iframe></div>
+      <div class="spot-chips">
+        <span class="spot-chip" style="background:var(--kag-l);color:var(--kag);border-color:var(--kag-m)">1 城山展望台</span>
+        <span class="spot-chip" style="background:var(--kag-l);color:var(--kag);border-color:var(--kag-m)">2 AMU PLAZA</span>
+        <span class="spot-chip" style="background:var(--kag-l);color:var(--kag);border-color:var(--kag-m)">3 鹿兒島中央駅</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="t-stop kag"><div class="t-card"><div class="t-top"><span class="t-name">🏨 大和魯內退房 + 寄存行李</span><span class="t-time">上午8時半</span></div><div class="t-desc">行李放鹿兒島中央站置物櫃，輕便出發最後遊覽。</div><div class="t-tags"><span class="ttag tt-h">酒店</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚌</div><div class="tc-text">City View 巴士 → 城山（約15分）</div><div class="tc-line"></div></div>
+      <div class="t-stop kag"><div class="t-card"><div class="t-top"><span class="t-name">🌅 城山展望台（晨間森林浴）</span><span class="t-time">上午9時半</span></div><div class="t-desc">360度俯瞰鹿兒島市同櫻島！朝早光線最靚。附近有西鄉隆盛洞窟遺址。</div><div class="t-tags"><span class="ttag tt-s">景點</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚌</div><div class="tc-text">City View 巴士 → 鹿兒島中央（約15分）</div><div class="tc-line"></div></div>
+      <div class="t-stop kag"><div class="t-card"><div class="t-top"><span class="t-name">🛍 AMU PLAZA 最後手信掃貨</span><span class="t-time">上午11時</span></div><div class="t-desc">知覧茶、薩摩揚、黑豬拉麵、芋燒酎一次搞掂。</div><div class="t-tags"><span class="ttag tt-sh">手信</span></div></div></div>
+      <div class="t-stop kag"><div class="t-card"><div class="t-top"><span class="t-name">🍜 午餐：Zabon（ざぼん）拉麵</span><span class="t-time">下午12時半</span></div><div class="t-desc">AMU PLAZA 內老字號，高麗菜豚骨拉麵，完美離別飯！</div><div class="t-tags"><span class="ttag tt-f">美食</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚄</div><div class="tc-text">新幹線 鹿兒島中央→博多（80分，JR Pass最後程！）</div><div class="tc-line"></div></div>
+      <div class="t-stop kag"><div class="t-card"><div class="t-top"><span class="t-name">🚄 新幹線：鹿兒島中央 → 博多</span><span class="t-time">12:30 出發（建議）</span></div><div class="t-desc">JR Pass 最後一程！約13:50到博多，全九州5日券完美用盡！</div><div class="t-tags"><span class="ttag tt-tr">JR Pass 最後程</span></div></div></div>
+      <div class="transport-connector"><div class="tc-line"></div><div class="tc-icon">🚇</div><div class="tc-text">地鐵空港線 博多→福岡機場（5分，¥260）</div><div class="tc-line"></div></div>
+      <div class="t-stop"><div class="t-card"><div class="t-top"><span class="t-name">✈ UO669 FUK → HKG 起飛</span><span class="t-time">16:15</span></div><div class="t-desc">建議14:30前到機場辦登機。19:00抵香港，旅程完美結束！</div><div class="t-tags"><span class="ttag tt-tr">航班</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ JR PASS ══ -->
+<div id="page-jrpass" class="page">
+  <div class="sec-header"><div><div class="sec-title">🎫 JR Pass 使用攻略</div></div></div>
+  <div class="jr-card">
+    <div class="jr-hdr"><span class="jr-badge" style="background:var(--fuk)">你</span> JR 全九州 5日券 — D2（6/13）啟用</div>
+    <div class="jr-row"><div class="jr-dot" style="background:var(--fuk-m)"></div><div><b>啟用：6/13（D2）→ 用至 6/17（D6）</b>，共5日</div></div>
+    <div class="jr-row"><div class="jr-dot" style="background:var(--fuk-m)"></div><div>D1（6/12）全日福岡市區，用 IC卡即可，<b>無需用 JR Pass</b></div></div>
+    <div class="jr-row"><div class="jr-dot" style="background:var(--fuk-m)"></div><div>涵蓋：D2 博多↔熊本、D4 博多→鹿兒島、D5 鹿兒島↔指宿、D6 鹿兒島→博多</div></div>
+    <div class="jr-row"><div class="jr-dot" style="background:var(--fuk-m)"></div><div>新幹線建議<b>提前劃定指定席</b>，JR官網 / APP / 綠色窗口均可</div></div>
+  </div>
+  <div class="jr-card">
+    <div class="jr-hdr"><span class="jr-badge" style="background:var(--kum)">同伴</span> JR 北九州 3日券 — D2（6/13）啟用</div>
+    <div class="jr-row"><div class="jr-dot" style="background:var(--kum-m)"></div><div>涵蓋福岡、熊本等北九州範圍</div></div>
+    <div class="jr-row"><div class="jr-dot" style="background:var(--kum-m)"></div><div><b>D2（6/13）啟用</b>，用於熊本新幹線往返</div></div>
+    <div class="jr-row"><div class="jr-dot" style="background:var(--kum-m)"></div><div>D1 同樣用 IC卡即可</div></div>
+    <div class="jr-row"><div class="jr-dot" style="background:var(--kum-m)"></div><div>北九州券<b>不覆蓋鹿兒島</b>，同伴 D3 晚搭 UO695 回港前無需此券</div></div>
+  </div>
+  <div class="card card-sm" style="font-size:11.5px;color:var(--text2);line-height:1.7">
+    <b style="color:var(--text);display:block;margin-bottom:4px">D1（6/12）全用 IC卡</b>
+    機場→博多駅 ¥260（地鐵5分鐘）· 市內地鐵/巴士 ¥150–250<br>
+    建議落機即買 <b>nimoca / ICOCA</b>，自動售票機有中文
+  </div>
+</div>
+
+<!-- ══ BUDGET ══ -->
+<div id="page-budget" class="page">
+  <div class="sec-header"><div><div class="sec-title">💴 旅行預算</div><div class="sec-sub">記錄每筆開支，追蹤預算使用</div></div><button class="btn-primary" onclick="exportBudget()">📤 匯出</button></div>
+  <div class="budget-summary">
+    <div class="bsum-card"><div class="bsum-num" id="total-spent" style="color:var(--kag)">¥0</div><div class="bsum-label">已花費</div></div>
+    <div class="bsum-card"><div class="bsum-num" id="total-budget" style="color:var(--fuk)">¥0</div><div class="bsum-label">總預算</div></div>
+    <div class="bsum-card"><div class="bsum-num" id="total-remain" style="color:var(--kum)">¥0</div><div class="bsum-label">餘額</div></div>
+  </div>
+  <div class="card card-sm" style="margin-bottom:12px">
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--text2)">設定總預算</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input type="number" id="budget-input" placeholder="輸入總預算（日圓）" style="flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:var(--rs);font-size:13px;font-family:'Noto Sans TC',sans-serif">
+      <button class="btn-primary" onclick="setBudget()">確認</button>
+    </div>
+  </div>
+  <div class="card card-sm" style="margin-bottom:12px">
+    <div style="font-size:12px;font-weight:700;margin-bottom:10px;color:var(--text2)">支出分類圖表</div>
+    <div id="budget-chart"></div>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-size:13px;font-weight:700;margin-bottom:8px">📸 影相記錄發票</div>
+    <div style="font-size:11.5px;color:var(--text2);margin-bottom:10px">用 Claude AI 自動讀取收據金額（需要網絡）</div>
+    <div class="api-key-row">
+      <input type="password" id="api-key" placeholder="輸入 Anthropic API Key（sk-ant-...）" />
+      <button class="btn-primary" onclick="saveApiKey()" style="padding:8px 12px;font-size:11.5px">儲存</button>
+    </div>
+    <div class="ocr-area" onclick="document.getElementById('receipt-input').click()">
+      <input type="file" id="receipt-input" accept="image/*" capture="environment" onchange="handleReceiptUpload(event)" style="display:none">
+      <div class="ocr-icon">📷</div>
+      <div style="font-size:13px;font-weight:500;color:var(--text2)">點擊拍攝或上傳收據</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:3px">支援 JPG / PNG · AI 自動識別金額</div>
+    </div>
+    <img id="ocr-preview" class="ocr-preview">
+    <div class="loading-spinner" id="ocr-loading"><div class="spinner"></div>讀取中，請稍候...</div>
+    <div class="ocr-result" id="ocr-result"><div style="font-size:13px;font-weight:700;color:var(--kum);margin-bottom:4px" id="ocr-found-text"></div><div style="font-size:12px;color:var(--text2)" id="ocr-detail-text"></div></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:700;margin-bottom:10px">手動記錄開支</div>
+    <div style="display:grid;grid-template-columns:1fr 90px 85px 36px;gap:6px;margin-bottom:6px;padding:0 2px">
+      <div style="font-size:10px;color:var(--text3)">描述</div><div style="font-size:10px;color:var(--text3)">金額（¥）</div><div style="font-size:10px;color:var(--text3)">類別</div><div></div>
+    </div>
+    <div id="expense-list"></div>
+    <button class="btn-add" onclick="addExpense()">＋ 新增開支</button>
+    <button class="btn-primary" onclick="saveExpenses()" style="width:100%">💾 儲存</button>
+  </div>
+</div>
+
+<!-- ══ PACKING ══ -->
+<div id="page-packing" class="page">
+  <div class="sec-header"><div><div class="sec-title">🧳 打包清單</div></div><span id="pack-percent" style="font-size:12px;color:var(--text2)">0%</span></div>
+  <div class="pack-progress"><div class="pack-progress-bar" id="pack-bar" style="width:0%"></div></div>
+  <div id="pack-container"></div>
+  <div class="card card-sm" style="margin-top:10px">
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px">新增自訂物品</div>
+    <div class="pack-add-row">
+      <input type="text" id="pack-new-item" placeholder="輸入物品名稱...">
+      <select id="pack-new-cat" style="padding:8px 10px;border:1px solid var(--border);border-radius:var(--rs);font-size:12px;font-family:'Noto Sans TC',sans-serif;background:white">
+        <option>證件</option><option>衣物</option><option>電子產品</option><option>藥品</option><option>日本必備</option><option>其他</option>
+      </select>
+      <button class="btn-primary" onclick="addPackItem()">加入</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WEATHER ══ -->
+<div id="page-weather" class="page">
+  <div class="sec-header"><div><div class="sec-title">🌤 6月天氣預報</div><div class="sec-sub">梅雨季節 · 25–30°C · 潮濕多雨</div></div></div>
+  <div class="weather-tabs">
+    <button class="wtab active" onclick="switchWeather('fw',this)">福岡</button>
+    <button class="wtab" onclick="switchWeather('kw',this)">熊本</button>
+    <button class="wtab" onclick="switchWeather('sw',this)">鹿兒島</button>
+    <button class="wtab" onclick="switchWeather('iw',this)">指宿</button>
+  </div>
+  <div id="fw" class="wc">
+    <div class="weather-hero rainy"><div class="weather-city">FUKUOKA · 福岡 D1–D3</div><div class="weather-temp">27°C</div><div class="weather-desc">🌧 梅雨季節，多陣雨</div><div class="weather-details"><div class="wdetail"><b>22°C</b>最低</div><div class="wdetail"><b>31°C</b>最高</div><div class="wdetail"><b>85%</b>濕度</div><div class="wdetail"><b>75%</b>降雨機率</div></div></div>
+    <div class="card card-sm"><div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--text2)">6/12–14 每日預測</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div style="text-align:center;padding:10px;background:var(--bg);border-radius:var(--rs)"><div style="font-size:10px;color:var(--text3)">6/12（四）</div><div style="font-size:18px;margin:4px 0">🌧</div><div style="font-size:13px;font-weight:700">27°</div><div style="font-size:10px;color:var(--text2)">陣雨</div></div><div style="text-align:center;padding:10px;background:var(--bg);border-radius:var(--rs)"><div style="font-size:10px;color:var(--text3)">6/13（六）</div><div style="font-size:18px;margin:4px 0">⛅</div><div style="font-size:13px;font-weight:700">28°</div><div style="font-size:10px;color:var(--text2)">多雲</div></div><div style="text-align:center;padding:10px;background:var(--bg);border-radius:var(--rs)"><div style="font-size:10px;color:var(--text3)">6/14（日）</div><div style="font-size:18px;margin:4px 0">🌧</div><div style="font-size:13px;font-weight:700">26°</div><div style="font-size:10px;color:var(--text2)">有雨</div></div></div></div>
+  </div>
+  <div id="kw" class="wc" style="display:none">
+    <div class="weather-hero cloudy"><div class="weather-city">KUMAMOTO · 熊本 D2</div><div class="weather-temp">28°C</div><div class="weather-desc">⛅ 間中有陣雨</div><div class="weather-details"><div class="wdetail"><b>22°C</b>最低</div><div class="wdetail"><b>32°C</b>最高</div><div class="wdetail"><b>80%</b>濕度</div><div class="wdetail"><b>60%</b>降雨機率</div></div></div>
+    <div class="card card-sm"><div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text2)">6/13 一日遊天氣</div><div style="font-size:12px;color:var(--text2)">熊本城戶外景點，建議帶摺疊傘。早上較涼爽，下午可能有雷陣雨。熊本熊表演在室內，毋需擔心。</div></div>
+  </div>
+  <div id="sw" class="wc" style="display:none">
+    <div class="weather-hero partly"><div class="weather-city">KAGOSHIMA · 鹿兒島 D4–D6</div><div class="weather-temp">29°C</div><div class="weather-desc">🌤 時晴時雨，注意火山灰</div><div class="weather-details"><div class="wdetail"><b>23°C</b>最低</div><div class="wdetail"><b>33°C</b>最高</div><div class="wdetail"><b>78%</b>濕度</div><div class="wdetail"><b>50%</b>降雨機率</div></div></div>
+    <div class="card card-sm"><div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text2)">🌋 火山灰特別提示</div><div style="font-size:12px;color:var(--text2)">6月係火山活躍期，偶爾有火山灰飄落。建議帶口罩同太陽眼鏡保護眼睛。出門前可查 <b>鹿兒島氣象台</b> 火山警戒資訊。</div></div>
+  </div>
+  <div id="iw" class="wc" style="display:none">
+    <div class="weather-hero partly"><div class="weather-city">IBUSUKI · 指宿 D5</div><div class="weather-temp">28°C</div><div class="weather-desc">🌤 較少雨，適合砂浴</div><div class="weather-details"><div class="wdetail"><b>22°C</b>最低</div><div class="wdetail"><b>32°C</b>最高</div><div class="wdetail"><b>75%</b>濕度</div><div class="wdetail"><b>40%</b>降雨機率</div></div></div>
+    <div class="card card-sm"><div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text2)">♨️ 砂浴天氣貼士</div><div style="font-size:12px;color:var(--text2)">指宿較鹿兒島少雨，砂浴在晴天體驗更佳。如當天下大雨，砂樂會館可能暫停戶外砂浴，建議出發前致電確認。</div></div>
+  </div>
+  <div class="weather-tips">
+    <div class="weather-tips-title">☂️ 梅雨季旅行必備</div>
+    <div class="weather-tip-item">✓ 摺疊傘（必備，隨時有陣雨）</div>
+    <div class="weather-tip-item">✓ 透氣防水輕薄外套</div>
+    <div class="weather-tip-item">✓ 防水袋保護電子產品</div>
+    <div class="weather-tip-item">✓ 防曬同散熱衣物（晴天很熱）</div>
+    <div class="weather-tip-item">✓ 鹿兒島：口罩 + 太陽眼鏡（火山灰）</div>
+    <div class="weather-tip-item">✓ 下雨天備案：商場、博物館、室內景點</div>
+  </div>
+</div>
+
+<!-- ══ HOTELS ══ -->
+<div id="page-hotels" class="page">
+  <div class="sec-header"><div><div class="sec-title">🏨 住宿安排</div></div></div>
+  <div class="hotel-card">
+    <div class="hotel-hdr"><div class="hotel-dot" style="background:var(--fuk)"></div><div><div class="hotel-name">博多S-PERIA酒店</div><div class="hotel-dates">6/12（四）— 6/14（日）· 2晚 · 你 + 同伴同住</div></div></div>
+    <div class="hotel-detail">📍 博多駅前，步行5分鐘<br>👥 你同同伴共住，D3上午退房<br>✅ 近Canal City、屋台、地鐵站</div>
+  </div>
+  <div class="hotel-card">
+    <div class="hotel-hdr"><div class="hotel-dot" style="background:#854F0B"></div><div><div class="hotel-name">VIA INN HAKATAGUCHI EKIMAE（JR西日本）</div><div class="hotel-dates">6/14（日）— 6/15（一）· 1晚 · 只有你</div></div></div>
+    <div class="hotel-detail">📍 博多口駅前，步行即到<br>⭐ 評分4.3，JR西日本旗下，乾淨整潔<br>⚠️ D3晚（同伴離開後）Check-in · D4早退房搭新幹線去鹿兒島</div>
+  </div>
+  <div class="hotel-card">
+    <div class="hotel-hdr"><div class="hotel-dot" style="background:var(--kag)"></div><div><div class="hotel-name">大和魯內酒店鹿兒島天文館PREMIER</div><div class="hotel-dates">6/15（日）— 6/17（二）· 2晚 · 只有你</div></div></div>
+    <div class="hotel-detail">📍 天文館商業街核心，CenTerrace連接<br>🌋 頂層展望餐廳可望櫻島火山<br>✅ D4下午抵達鹿兒島後Check-in · D6早退房</div>
+  </div>
+  <div class="tip-box"><p><b>行程要點：</b>D3（6/14）同伴搭 UO695 20:35回港，你繼續留福岡住 VIA INN。D4（6/15）早上搭新幹線去鹿兒島，直接入住大和魯內，住2晚至 D6 退房。</p></div>
+</div>
+
+</div>
+
+<script>
+// Navigation
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  ['overview','itinerary','jrpass','budget','packing','weather','hotels'].forEach((t,i)=>{
+    if(t===id) document.querySelectorAll('.nav-tab')[i].classList.add('active');
+  });
+  window.scrollTo(0,0);
+}
+function gotoDay(day){showPage('itinerary');setTimeout(()=>switchDayById(day),50)}
+function switchDay(day,btn){
+  document.querySelectorAll('.day-content').forEach(d=>d.classList.remove('active'));
+  document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('day-'+day).classList.add('active');
+  btn.classList.add('active');
+}
+function switchDayById(day){
+  document.querySelectorAll('.day-content').forEach(d=>d.classList.remove('active'));
+  document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('day-'+day).classList.add('active');
+  ['d1','d2','d3','d4','d5','d6'].forEach((d,i)=>{
+    if(d===day) document.querySelectorAll('.day-btn')[i].classList.add('active');
+  });
+}
+function switchWeather(id,btn){
+  document.querySelectorAll('.wc').forEach(w=>w.style.display='none');
+  document.querySelectorAll('.wtab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).style.display='block';
+  btn.classList.add('active');
+}
+
+// Budget
+let budgetTotal=parseInt(localStorage.getItem('budgetTotal')||'0');
+let expenses=JSON.parse(localStorage.getItem('expenses')||'[]');
+const CATS=['交通','餐飲','景點','購物','住宿','其他'];
+const CATC={'交通':'#888780','餐飲':'#EF9F27','景點':'#378ADD','購物':'#2E7D32','住宿':'#C62828','其他':'#5B3A8B'};
+function setBudget(){const v=parseInt(document.getElementById('budget-input').value);if(v>0){budgetTotal=v;localStorage.setItem('budgetTotal',v);updateBudgetUI();}}
+function addExpense(d='',a='',c='餐飲'){expenses.push({desc:d,amount:a,cat:c});renderExpenses();updateBudgetUI();}
+function removeExpense(i){expenses.splice(i,1);renderExpenses();updateBudgetUI();}
+function renderExpenses(){
+  const el=document.getElementById('expense-list');el.innerHTML='';
+  expenses.forEach((e,i)=>{
+    const row=document.createElement('div');row.className='budget-input-row';
+    row.innerHTML=`<input type="text" value="${e.desc||''}" placeholder="描述" oninput="expenses[${i}].desc=this.value"><input type="number" value="${e.amount||''}" placeholder="金額" oninput="expenses[${i}].amount=this.value;updateBudgetUI()"><select onchange="expenses[${i}].cat=this.value;updateBudgetUI()">${CATS.map(c=>`<option${c===e.cat?' selected':''}>${c}</option>`).join('')}</select><button class="btn-del" onclick="removeExpense(${i})">×</button>`;
+    el.appendChild(row);
+  });
+}
+function updateBudgetUI(){
+  const total=expenses.reduce((s,e)=>s+(parseInt(e.amount)||0),0);
+  const remain=budgetTotal-total;
+  document.getElementById('total-spent').textContent='¥'+total.toLocaleString();
+  document.getElementById('total-budget').textContent='¥'+budgetTotal.toLocaleString();
+  const re=document.getElementById('total-remain');
+  re.textContent='¥'+Math.abs(remain).toLocaleString()+(remain<0?' 超支':'');
+  re.style.color=remain<0?'var(--kag-m)':'var(--kum-m)';
+  const catT={};CATS.forEach(c=>catT[c]=0);
+  expenses.forEach(e=>{if(e.cat)catT[e.cat]=(catT[e.cat]||0)+(parseInt(e.amount)||0);});
+  const el=document.getElementById('budget-chart');el.innerHTML='';
+  CATS.forEach(cat=>{
+    const val=catT[cat];if(val<=0)return;
+    const pct=total>0?Math.round(val/total*100):0;
+    el.innerHTML+=`<div class="chart-row"><div class="chart-label">${cat}</div><div class="chart-bar-wrap"><div class="chart-bar" style="width:${pct}%;background:${CATC[cat]}"></div></div><div class="chart-val">¥${val.toLocaleString()}</div></div>`;
+  });
+  if(!el.innerHTML)el.innerHTML='<div style="font-size:12px;color:var(--text3);text-align:center;padding:10px">尚未記錄任何開支</div>';
+}
+function saveExpenses(){localStorage.setItem('expenses',JSON.stringify(expenses));alert('✅ 已儲存！');}
+function exportBudget(){
+  const total=expenses.reduce((s,e)=>s+(parseInt(e.amount)||0),0);
+  let csv='描述,金額(¥),類別\n';
+  expenses.forEach(e=>{csv+=`"${e.desc||''}",${e.amount||0},${e.cat}\n`;});
+  csv+=`\n總開支,${total},\n預算,${budgetTotal},\n餘額,${budgetTotal-total},`;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+  a.download='福岡旅行預算.csv';a.click();
+}
+
+// OCR
+let savedApiKey=localStorage.getItem('anthropicApiKey')||'';
+if(savedApiKey)document.getElementById('api-key').value=savedApiKey;
+function saveApiKey(){const k=document.getElementById('api-key').value.trim();if(k){localStorage.setItem('anthropicApiKey',k);savedApiKey=k;alert('✅ API Key 已儲存');}}
+async function handleReceiptUpload(event){
+  const file=event.target.files[0];if(!file)return;
+  const preview=document.getElementById('ocr-preview');
+  preview.src=URL.createObjectURL(file);preview.style.display='block';
+  document.getElementById('ocr-result').style.display='none';
+  const key=savedApiKey||document.getElementById('api-key').value.trim();
+  if(!key){alert('請先輸入 Anthropic API Key！');return;}
+  const loading=document.getElementById('ocr-loading');loading.style.display='flex';
+  try{
+    const base64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file);});
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:file.type||'image/jpeg',data:base64}},{type:'text',text:'請分析這張收據/發票，只回傳JSON，不要其他文字：{"total":金額數字,"currency":"JPY","store":"店名","items":[{"name":"商品","price":價格}],"date":"日期"}'}]}]})});
+    const data=await resp.json();
+    const text=data.content?.[0]?.text||'';
+    let parsed;try{parsed=JSON.parse(text.replace(/```json|```/g,''));}catch(e){throw new Error('讀取失敗');}
+    loading.style.display='none';
+    document.getElementById('ocr-result').style.display='block';
+    document.getElementById('ocr-found-text').textContent=`✅ 識別金額：¥${parsed.total.toLocaleString()}`;
+    let detail=parsed.store?`店名：${parsed.store}　`:'';
+    if(parsed.date)detail+=`日期：${parsed.date}`;
+    document.getElementById('ocr-detail-text').textContent=detail;
+    if(parsed.total>0&&confirm(`是否將 ¥${parsed.total.toLocaleString()} 加入支出記錄？`)){
+      expenses.push({desc:parsed.store||'收據',amount:parsed.total,cat:'餐飲'});
+      renderExpenses();updateBudgetUI();
+    }
+  }catch(err){loading.style.display='none';alert('讀取失敗：'+err.message);}
+}
+
+// Packing
+const PACK_DATA={'證件':['護照（有效期6個月以上）','香港身份證','機票確認書（截圖）','酒店確認書（3間）','旅遊保險','信用卡（Visa/MC）','現金（港幣+日圓）'],'衣物':['輕薄透氣上衣 × 5','薄外套/防風衣','牛仔褲/長褲 × 2','短褲 × 2','舒適步行鞋','拖鞋/涼鞋','內衣褲','薄毛衣（冷氣房用）'],'電子產品':['手機 + 充電器','行動電源','轉換插頭（日本2腳扁）','耳機','WiFi蛋或日本SIM卡'],'藥品':['腸胃藥','感冒藥','止痛藥','創可貼','防蚊液','暈車藥'],'日本必備':['摺疊傘（梅雨必備！）','防曬乳 SPF50+','口罩（鹿兒島火山灰）','太陽眼鏡','環保袋','nimoca IC卡（落機買）'],'其他':['潤唇膏','護膚品','洗漱用品套裝']};
+let packState=JSON.parse(localStorage.getItem('packState')||'{}');
+function renderPacking(){
+  const c=document.getElementById('pack-container');c.innerHTML='';
+  Object.entries(PACK_DATA).forEach(([cat,items])=>{
+    const sec=document.createElement('div');sec.className='pack-section';
+    sec.innerHTML=`<div class="pack-section-title">${cat}</div><div class="pack-items" id="pk-${cat}"></div>`;
+    c.appendChild(sec);
+    items.forEach(item=>{
+      const key=cat+'|'+item;
+      const div=document.createElement('div');div.className='pack-item'+(packState[key]?' checked':'');
+      div.innerHTML=`<div class="pack-check">${packState[key]?'✓':''}</div><div class="pack-text">${item}</div>`;
+      div.onclick=()=>{packState[key]=!packState[key];div.classList.toggle('checked');div.querySelector('.pack-check').textContent=packState[key]?'✓':'';localStorage.setItem('packState',JSON.stringify(packState));updatePackProgress();};
+      document.getElementById('pk-'+cat).appendChild(div);
+    });
+  });
+  updatePackProgress();
+}
+function updatePackProgress(){
+  const all=Object.entries(PACK_DATA).flatMap(([cat,items])=>items.map(i=>cat+'|'+i));
+  const checked=all.filter(k=>packState[k]).length;
+  const pct=all.length>0?Math.round(checked/all.length*100):0;
+  document.getElementById('pack-bar').style.width=pct+'%';
+  document.getElementById('pack-percent').textContent=`${checked}/${all.length} · ${pct}%`;
+}
+function addPackItem(){
+  const name=document.getElementById('pack-new-item').value.trim();
+  const cat=document.getElementById('pack-new-cat').value;
+  if(!name)return;
+  if(!PACK_DATA[cat])PACK_DATA[cat]=[];
+  PACK_DATA[cat].push(name);
+  document.getElementById('pack-new-item').value='';
+  renderPacking();
+}
+
+// Init
+renderExpenses();updateBudgetUI();renderPacking();
+if(budgetTotal>0)document.getElementById('budget-input').value=budgetTotal;
+</script>
+</body>
+</html>
